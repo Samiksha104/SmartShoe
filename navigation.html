@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>SmartShoe — Navigation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navigation.css" />
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <a href="index.html" class="logo">SMART<span class="accent">SHOE</span></a>
+    <span id="modeBadge" class="mode-badge">DEMO MODE</span>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="page">
+
+    <h1 class="page-title">Navigation</h1>
+    <p class="page-subtitle">Get spoken, step-by-step guidance to your destination.</p>
+
+    <!-- Current location card -->
+    <section class="card" aria-labelledby="locationHeading">
+      <h2 id="locationHeading" class="card-heading">Current Location</h2>
+
+      <div id="locationStatus" class="status-row">
+        <span class="status-dot status-dot--neutral" id="locationDot" aria-hidden="true"></span>
+        <span id="locationText">Location not yet requested.</span>
+      </div>
+
+      <button id="getLocationBtn" class="btn btn--secondary" type="button">
+        Get Current Location
+      </button>
+    </section>
+
+    <!-- Destination input card -->
+    <section class="card" aria-labelledby="destHeading">
+      <h2 id="destHeading" class="card-heading">Destination</h2>
+
+      <label class="field-label" for="destinationInput">Where do you want to go?</label>
+      <input
+        id="destinationInput"
+        class="text-input"
+        type="text"
+        placeholder="e.g. 12 Main Street"
+        autocomplete="off"
+      />
+
+      <div class="button-row">
+        <button id="startNavBtn" class="btn btn--primary" type="button">
+          Start Navigation
+        </button>
+        <button id="stopNavBtn" class="btn btn--danger-outline" type="button" disabled>
+          Stop Navigation
+        </button>
+      </div>
+    </section>
+
+    <!-- Route info card -->
+    <section class="card" aria-labelledby="routeHeading">
+      <h2 id="routeHeading" class="card-heading">Route Information</h2>
+
+      <div id="routeNotice" class="notice notice--warning" hidden>
+        Routing service not configured.
+      </div>
+
+      <div class="route-grid">
+        <div class="route-stat">
+          <span class="route-stat__label">Distance</span>
+          <span id="routeDistance" class="route-stat__value">—</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">ETA</span>
+          <span id="routeEta" class="route-stat__value">—</span>
+        </div>
+      </div>
+
+      <div class="map-placeholder" aria-hidden="true">
+        <span>Map preview unavailable</span>
+      </div>
+
+      <h3 class="field-label" style="margin-top:16px;">Next Instruction</h3>
+      <p id="nextInstruction" class="next-instruction">
+        No active navigation.
+      </p>
+    </section>
+
+    <p class="disclaimer">
+      SmartShoe navigation is an assistive prototype. Always remain aware of
+      your surroundings and use additional mobility aids as needed.
+    </p>
+
+  </main>
+
+  <!-- ===== BOTTOM NAVIGATION ===== -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      <span>Home</span>
+    </a>
+    <a href="dashboard.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">▦</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="navigation.html" class="nav-item nav-item--active">
+      <span class="nav-icon" aria-hidden="true">➤</span>
+      <span>Navigate</span>
+    </a>
+    <a href="voice.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">🎙</span>
+      <span>Voice</span>
+    </a>
+    <a href="emergency.html" class="nav-item nav-item--sos">
+      <span class="nav-icon" aria-hidden="true">⚠</span>
+      <span>SOS</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>

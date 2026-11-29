@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShoe — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="logo">SMART<span class="accent">SHOE</span></div>
+    <div id="connection-badge" class="badge badge-demo">Demo Mode</div>
+  </header>
+
+  <main class="page dashboard-page">
+
+    <section class="connection-panel">
+      <button id="connect-device-btn" class="action-btn" type="button">
+        Connect Device
+      </button>
+    </section>
+
+    <section class="environment-panel" aria-live="polite">
+      <p class="environment-label">Environment Status</p>
+      <div id="environment-status" class="environment-status state-safe">SAFE</div>
+      <p id="last-updated" class="last-updated">Last updated: --:--:--</p>
+    </section>
+
+    <section class="battery-panel">
+      <span class="battery-label">Battery</span>
+      <span id="battery-value" class="battery-value">--%</span>
+    </section>
+
+    <section class="sensor-grid" aria-label="Sensor readings">
+
+      <article id="sensor-front" class="sensor-card state-safe">
+        <h2 class="sensor-name">Front</h2>
+        <p class="sensor-value">-- cm</p>
+        <span class="sensor-state-label">SAFE</span>
+      </article>
+
+      <article id="sensor-left" class="sensor-card state-safe">
+        <h2 class="sensor-name">Left</h2>
+        <p class="sensor-value">-- cm</p>
+        <span class="sensor-state-label">SAFE</span>
+      </article>
+
+      <article id="sensor-right" class="sensor-card state-safe">
+        <h2 class="sensor-name">Right</h2>
+        <p class="sensor-value">-- cm</p>
+        <span class="sensor-state-label">SAFE</span>
+      </article>
+
+      <article id="sensor-ground" class="sensor-card state-safe">
+        <h2 class="sensor-name">Ground</h2>
+        <p class="sensor-value">-- cm</p>
+        <span class="sensor-state-label">SAFE</span>
+      </article>
+
+    </section>
+
+    <section class="quick-actions">
+      <a href="voice.html" class="action-btn">Voice Assistant</a>
+      <a href="navigation.html" class="action-btn">Navigate</a>
+      <a href="emergency.html" class="action-btn action-btn-emergency">Emergency</a>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-item">Home</a>
+    <a href="dashboard.html" class="nav-item active">Dashboard</a>
+    <a href="navigation.html" class="nav-item">Navigate</a>
+    <a href="voice.html" class="nav-item">Voice</a>
+    <a href="emergency.html" class="nav-item nav-item-sos">SOS</a>
+  </nav>
+
+  <!-- Load order matters:
+       1. sensors.js   (data layer — nothing else works without it)
+       2. bluetooth.js (BLE layer — depends on SensorService)
+       3. dashboard.js (page controller — depends on both above) -->
+  <script src="js/sensors.js"></script>
+  <script src="js/bluetooth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

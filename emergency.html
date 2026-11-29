@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>SmartShoe — Emergency</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/emergency.css" />
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <a href="index.html" class="logo">SMART<span class="accent">SHOE</span></a>
+    <span id="modeBadge" class="mode-badge">DEMO MODE</span>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="page">
+
+    <h1 class="page-title">Emergency</h1>
+    <p class="page-subtitle">
+      Get your current location and prepare a message you can share
+      with someone you trust.
+    </p>
+
+    <!-- Status card -->
+    <section class="card" aria-labelledby="statusHeading">
+      <h2 id="statusHeading" class="card-heading">Status</h2>
+      <div class="status-row">
+        <span id="emergencyDot" class="status-dot status-dot--neutral" aria-hidden="true"></span>
+        <span id="emergencyStatusText" class="status-text">READY</span>
+      </div>
+    </section>
+
+    <!-- Emergency trigger -->
+    <section class="card card--emergency" aria-labelledby="triggerHeading">
+      <h2 id="triggerHeading" class="card-heading">Emergency Alert</h2>
+      <p class="card-note">
+        This will find your current location so you can share it.
+        It does <strong>not</strong> automatically contact emergency services.
+      </p>
+
+      <button id="emergencyBtn" class="btn btn--emergency" type="button">
+        ⚠ TRIGGER EMERGENCY
+      </button>
+    </section>
+
+    <!-- Location result -->
+    <section id="locationCard" class="card" aria-labelledby="locationHeading" hidden>
+      <h2 id="locationHeading" class="card-heading">Your Location</h2>
+
+      <div class="route-grid">
+        <div class="route-stat">
+          <span class="route-stat__label">Latitude</span>
+          <span id="latValue" class="route-stat__value">—</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">Longitude</span>
+          <span id="lngValue" class="route-stat__value">—</span>
+        </div>
+      </div>
+
+      <p class="field-label" style="margin-top:16px;">Shareable Message</p>
+      <textarea
+        id="shareMessage"
+        class="text-input text-area"
+        readonly
+        rows="3"
+      ></textarea>
+
+      <div class="button-row">
+        <button id="shareBtn" class="btn btn--primary" type="button" disabled>
+          Share Location
+        </button>
+        <button id="copyBtn" class="btn btn--secondary" type="button" disabled>
+          Copy Message
+        </button>
+      </div>
+
+      <p id="shareResult" class="notice notice--info" hidden></p>
+    </section>
+
+    <p class="disclaimer">
+      SmartShoe cannot call for help on your behalf. If you are in
+      immediate danger, contact local emergency services directly.
+    </p>
+
+  </main>
+
+  <!-- ===== CONFIRMATION DIALOG ===== -->
+  <div id="confirmOverlay" class="overlay" hidden>
+    <div
+      class="confirm-dialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirmTitle"
+      aria-describedby="confirmDesc"
+    >
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmDesc">
+        This will request your current GPS location and prepare it
+        to share. Do you want to continue?
+      </p>
+      <div class="button-row">
+        <button id="confirmYes" class="btn btn--emergency" type="button">
+          Yes, Continue
+        </button>
+        <button id="confirmNo" class="btn btn--secondary" type="button">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM NAVIGATION ===== -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      <span>Home</span>
+    </a>
+    <a href="dashboard.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">▦</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="navigation.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">➤</span>
+      <span>Navigate</span>
+    </a>
+    <a href="voice.html" class="nav-item">
+      <span class="nav-icon" aria-hidden="true">🎙</span>
+      <span>Voice</span>
+    </a>
+    <a href="emergency.html" class="nav-item nav-item--active nav-item--sos">
+      <span class="nav-icon" aria-hidden="true">⚠</span>
+      <span>SOS</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script src="js/emergency.js"></script>
+</body>
+</html>

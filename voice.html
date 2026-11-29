@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShoe — Voice Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="logo">SMART<span class="accent">SHOE</span></div>
+    <div id="connection-badge" class="badge badge-demo">Demo Mode</div>
+  </header>
+
+  <main class="page voice-page">
+
+    <section class="voice-status-panel" aria-live="polite">
+      <p id="voice-support-warning" class="voice-warning" hidden>
+        Voice recognition is not supported in this browser.
+      </p>
+      <p id="mic-status-label" class="mic-status-label">Tap the microphone to speak</p>
+    </section>
+
+    <section class="mic-panel">
+      <button
+        id="mic-button"
+        class="mic-button"
+        type="button"
+        aria-label="Start voice command"
+      >
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+      </button>
+    </section>
+
+    <section class="transcript-panel" aria-live="polite">
+      <p class="transcript-label">YOU SAID:</p>
+      <p id="transcript-text" class="transcript-text">—</p>
+    </section>
+
+    <section class="response-panel" aria-live="polite">
+      <p class="response-label">SMARTSHOE:</p>
+      <p id="response-text" class="response-text">—</p>
+    </section>
+
+    <section class="commands-card" aria-label="Available voice commands">
+      <h2 class="commands-title">Try saying:</h2>
+      <ul class="commands-list">
+        <li>"Where am I?"</li>
+        <li>"What is in front of me?"</li>
+        <li>"What is on my left?"</li>
+        <li>"What is on my right?"</li>
+        <li>"What is the battery level?"</li>
+        <li>"Start navigation"</li>
+        <li>"Stop navigation"</li>
+        <li>"Emergency"</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-item">Home</a>
+    <a href="dashboard.html" class="nav-item">Dashboard</a>
+    <a href="navigation.html" class="nav-item">Navigate</a>
+    <a href="voice.html" class="nav-item active">Voice</a>
+    <a href="emergency.html" class="nav-item nav-item-sos">SOS</a>
+  </nav>
+
+  <!-- Load order matters:
+       1. sensors.js   (data layer)
+       2. bluetooth.js (BLE layer, for the header badge)
+       3. voice.js     (speech recognition + synthesis)
+       4. voice-page.js (this page's controller, wires the DOM) -->
+  <script src="js/sensors.js"></script>
+  <script src="js/bluetooth.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/voice-page.js"></script>
+</body>
+</html>
